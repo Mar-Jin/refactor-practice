@@ -3,20 +3,17 @@ from yahtzee import Yahtzee
 # These unit tests can be run using the pytest framework
 # available from http://pytest.org/
 
-def test_chance_scores_sum_of_all_dice():
-        expected = 15
-
+def test_chance():
         throw1 = Yahtzee(2,3,4,5,1)
+        throw1expected = 15
+
         throw2 = Yahtzee(3,3,4,5,1)
+        throw2expected = 16
 
-        throw1result = throw1.chance()
-        assert expected == throw1result
+        assert throw1.chance() == throw1expected
+        assert throw2.chance() == throw2expected
 
-        throw2result = throw2.chance()
-        assert 16 == throw2result
-  
-
-def test_yahtzee_scores_50():
+def test_yahtzee():
         throw1 = Yahtzee(4,4,4,4,4)
         throw1expected = 50
 
@@ -31,7 +28,9 @@ def test_yahtzee_scores_50():
         assert throw3.yahtzee() == throw3expected
   
 
-def test_ones():
+def test_points_by_pips():
+        pips = 1
+
         throw1 = Yahtzee(1,2,3,4,5)
         throw1expected = 1
 
@@ -44,35 +43,39 @@ def test_ones():
         throw4 = Yahtzee(1,2,1,1,1)
         throw4expected = 4
 
-        assert throw1.ones() == throw1expected
-        assert throw2.ones() == throw2expected
-        assert throw3.ones() == throw3expected
-        assert throw4.ones() == throw4expected
+        assert throw1.get_points_by_pips(pips) == throw1expected
+        assert throw2.get_points_by_pips(pips) == throw2expected
+        assert throw3.get_points_by_pips(pips) == throw3expected
+        assert throw4.get_points_by_pips(pips) == throw4expected
   
 
-def test_2s():
+def test_twos():
+        pips = 2
+
         throw1 = Yahtzee(1,2,3,2,6)
         throw1expected = 4
 
         throw2 = Yahtzee(2,2,2,2,2)
         throw2expected = 10
 
-        assert throw1.twos() == throw1expected
-        assert throw2.twos() == throw2expected
+        assert throw1.get_points_by_pips(pips) == throw1expected
+        assert throw2.get_points_by_pips(pips) == throw2expected
 
 
 def test_threes():
+        pips = 3
         throw1 = Yahtzee(1,2,3,2,3)
         throw1expected = 6
 
         throw2 = Yahtzee(2,3,3,3,3)
         throw2expected = 12
 
-        assert throw1.threes() == throw1expected
-        assert throw2.threes() == throw2expected
+        assert throw1.get_points_by_pips(pips) == throw1expected
+        assert throw2.get_points_by_pips(pips) == throw2expected
   
 
 def test_fours():
+        pips = 4
         throw1 = Yahtzee(4,4,4,5,5)
         throw1expected = 12
 
@@ -82,21 +85,41 @@ def test_fours():
         throw3 = Yahtzee(4,5,5,5,5)
         throw3expected = 4
 
-        assert throw1.fours() == throw1expected
-        assert throw2.fours() == throw2expected
-        assert throw3.fours() == throw3expected
+        assert throw1.get_points_by_pips(pips) == throw1expected
+        assert throw2.get_points_by_pips(pips) == throw2expected
+        assert throw3.get_points_by_pips(pips) == throw3expected
   
 
 def test_fives():
-        assert 10 == Yahtzee(4,4,4,5,5).fives()
-        assert 15 == Yahtzee(4,4,5,5,5).fives()
-        assert 20 == Yahtzee(4,5,5,5,5).fives()
+        pips = 5
+        throw1 = Yahtzee(4,4,4,5,5)
+        throw1expected = 10
+
+        throw2 = Yahtzee(4,4,5,5,5)
+        throw2expected = 15
+
+        throw3 = Yahtzee(4,5,5,5,5)
+        throw3expected = 20
+
+        assert throw1.get_points_by_pips(pips) == throw1expected
+        assert throw2.get_points_by_pips(pips) == throw2expected
+        assert throw3.get_points_by_pips(pips) == throw3expected
   
 
 def test_sixes_test():
-        assert 0 == Yahtzee(4,4,4,5,5).sixes()
-        assert 6 == Yahtzee(4,4,6,5,5).sixes()
-        assert 18 == Yahtzee(6,5,6,6,5).sixes()
+        pips = 6
+        throw1 = Yahtzee(4,4,4,5,5)
+        throw1expected = 0
+
+        throw2 = Yahtzee(4,4,6,5,5)
+        throw2expected = 6
+
+        throw3 = Yahtzee(6,5,6,6,5)
+        throw3expected = 18
+
+        assert throw1.get_points_by_pips(pips) == throw1expected
+        assert throw2.get_points_by_pips(pips) == throw2expected
+        assert throw3.get_points_by_pips(pips) == throw3expected
   
 
 def test_one_pair():

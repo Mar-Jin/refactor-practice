@@ -4,6 +4,10 @@ class Yahtzee:
         self.dice = [d1, d2, d3, d4, d5]
         self.dice.sort()
 
+    def get_points_by_pips(self, pips):
+        return self.dice.count(pips) * pips
+
+
     def chance(self):
         return sum(self.dice)
 
@@ -12,30 +16,7 @@ class Yahtzee:
             return 50
         return 0
 
-    def count(self, eyes):
-        return self.dice.count(eyes) * eyes
-
-    def ones(self):
-        return self.count(1)
-
-    def twos(self):
-        return self.count(2)
-
-    def threes(self):
-        return self.count(3)
-    
-    def fours(self):
-        return self.count(4)
-
-    def fives(self):
-        return self.count(5)
-
-    def sixes(self):
-        return self.count(6)
-
     def one_pair(self):
-        self.dice.sort()
-
         for die in reversed(self.dice):
             if self.dice.count(die) == 2:
                 return die * 2
@@ -70,7 +51,6 @@ class Yahtzee:
     
 
     def small_straight(self):
-        self.dice.sort()
         if self.dice == [1, 2, 3, 4, 5]:
             return 15
         return 0

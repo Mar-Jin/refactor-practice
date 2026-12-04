@@ -126,15 +126,33 @@ def test_two_pair():
   
 
 def test_three_of_a_kind():
-        assert 9 == Yahtzee.three_of_a_kind(3,3,3,4,5)
-        assert 15 == Yahtzee.three_of_a_kind(5,3,5,4,5)
-        assert 0 == Yahtzee.three_of_a_kind(3,3,3,3,5)
+        throw1 = Yahtzee(3,3,3,4,5)
+        throw1expected = 9
+
+        throw2 = Yahtzee(5,3,5,4,5)
+        throw2expected = 15
+
+        throw3 = Yahtzee(3,3,3,3,5)
+        throw3expected = 0
+
+        assert throw1.three_of_a_kind() == throw1expected
+        assert throw2.three_of_a_kind() == throw2expected
+        assert throw3.three_of_a_kind() == throw3expected
   
 
 def test_four_of_a_knd():
-        assert 12 == Yahtzee.four_of_a_kind(3,3,3,3,5)
-        assert 20 == Yahtzee.four_of_a_kind(5,5,5,4,5)
-        assert 0 == Yahtzee.three_of_a_kind(3,3,3,3,3)
+        throw1 = Yahtzee(3,3,3,3,5)
+        throw1expected = 12
+
+        throw2 = Yahtzee(5,5,5,4,5)
+        throw2expected = 20
+
+        throw3 = Yahtzee(3,3,3,3,3)
+        throw3expected = 0
+
+        assert throw1.four_of_a_kind() == throw1expected
+        assert throw2.four_of_a_kind() == throw2expected
+        assert throw3.four_of_a_kind() == throw3expected
   
 
 def test_small_straight():

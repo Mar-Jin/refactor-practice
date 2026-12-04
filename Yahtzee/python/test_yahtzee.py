@@ -165,9 +165,9 @@ def test_small_straight():
         throw3 = Yahtzee(1,2,2,4,5)
         throw3expected = 0
 
-        assert throw1.smallStraight() == throw1expected
-        assert throw2.smallStraight() == throw2expected
-        assert throw3.smallStraight() == throw3expected
+        assert throw1.small_straight() == throw1expected
+        assert throw2.small_straight() == throw2expected
+        assert throw3.small_straight() == throw3expected
   
 
 def test_large_straight():
@@ -180,12 +180,18 @@ def test_large_straight():
         throw3 = Yahtzee(1, 2, 2, 4, 5)
         throw3expected = 0
 
-        assert throw1.largeStraight() == throw1expected
-        assert throw2.largeStraight() == throw2expected
-        assert throw3.largeStraight() == throw3expected
+        assert throw1.large_straight() == throw1expected
+        assert throw2.large_straight() == throw2expected
+        assert throw3.large_straight() == throw3expected
   
 
 def test_full_house():
-        assert 18 == Yahtzee.fullHouse(6,2,2,2,6)
-        assert 0 == Yahtzee.fullHouse(2,3,4,5,6)
+        throw1 = Yahtzee(6,2,2,2,6)
+        throw1expected = 18
+
+        throw2 = Yahtzee(2,3,4,5,6)
+        throw2expected = 0
+
+        assert throw1.full_house() == throw1expected
+        assert throw2.full_house() == throw2expected
    

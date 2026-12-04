@@ -24,11 +24,23 @@ def test_yahtzee_scores_50():
         assert 0 == Yahtzee.yahtzee([6,6,6,6,3])
   
 
-def test_1s():
-        assert Yahtzee.ones(1,2,3,4,5) == 1
-        assert 2 == Yahtzee.ones(1,2,1,4,5)
-        assert 0 == Yahtzee.ones(6,2,2,4,5)
-        assert 4 == Yahtzee.ones(1,2,1,1,1)
+def test_ones():
+        throw1 = Yahtzee(1,2,3,4,5)
+        throw1expected = 1
+
+        throw2 = Yahtzee(1,2,1,4,5)
+        throw2expected = 2
+
+        throw3 = Yahtzee(6,2,2,4,5)
+        throw3expected = 0
+
+        throw4 = Yahtzee(1,2,1,1,1)
+        throw4expected = 4
+
+        assert throw1.ones() == throw1expected
+        assert throw2.ones() == throw2expected
+        assert throw3.ones() == throw3expected
+        assert throw4.ones() == throw4expected
   
 
 def test_2s():

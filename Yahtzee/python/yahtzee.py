@@ -26,22 +26,15 @@ class Yahtzee:
             if counts[i] == 5:
                 return 50
         return 0
-    
-    @staticmethod
-    def ones( d1,  d2,  d3,  d4,  d5):
-        sum = 0
-        if (d1 == 1):
-            sum += 1
-        if (d2 == 1):
-            sum += 1
-        if (d3 == 1):
-            sum += 1
-        if (d4 == 1):
-            sum += 1
-        if (d5 == 1): 
-            sum += 1
 
-        return sum
+    def ones(self):
+        total = 0
+
+        for die in self.dice:
+            if die == 1:
+                total += 1
+
+        return total
     
 
     @staticmethod

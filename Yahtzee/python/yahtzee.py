@@ -14,14 +14,9 @@ class Yahtzee:
     def chance(self):
         return sum(self.dice)
 
-    @staticmethod
-    def yahtzee(dice):
-        counts = [0]*(len(dice)+1)
-        for die in dice:
-            counts[die-1] += 1
-        for i in range(len(counts)):
-            if counts[i] == 5:
-                return 50
+    def yahtzee(self):
+        if len(set(self.dice)) == 1:
+            return 50
         return 0
 
     def count(self, eyes):

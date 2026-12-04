@@ -17,11 +17,18 @@ def test_chance_scores_sum_of_all_dice():
   
 
 def test_yahtzee_scores_50():
-        expected = 50
-        actual = Yahtzee.yahtzee([4,4,4,4,4])
-        assert expected == actual
-        assert 50 == Yahtzee.yahtzee([6,6,6,6,6])
-        assert 0 == Yahtzee.yahtzee([6,6,6,6,3])
+        throw1 = Yahtzee(4,4,4,4,4)
+        throw1expected = 50
+
+        throw2 = Yahtzee(6,6,6,6,6)
+        throw2expected = 50
+
+        throw3 = Yahtzee(6,6,6,6,3)
+        throw3expected = 0
+
+        assert throw1.yahtzee() == throw1expected
+        assert throw2.yahtzee() == throw2expected
+        assert throw3.yahtzee() == throw3expected
   
 
 def test_ones():

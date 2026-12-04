@@ -1,3 +1,6 @@
+from re import findall
+
+
 class Yahtzee:
 
     def __init__(self, d1, d2, d3, d4, d5):
@@ -27,69 +30,26 @@ class Yahtzee:
                 return 50
         return 0
 
+    def count(self, eyes):
+        return self.dice.count(eyes) * eyes
+
     def ones(self):
-        total = 0
+        return self.count(1)
 
-        for die in self.dice:
-            if die == 1:
-                total += 1
+    def twos(self):
+        return self.count(2)
 
-        return total
-    
-
-    @staticmethod
-    def twos( d1,  d2,  d3,  d4,  d5):
-        sum = 0
-        if (d1 == 2):
-             sum += 2
-        if (d2 == 2):
-             sum += 2
-        if (d3 == 2):
-             sum += 2
-        if (d4 == 2):
-             sum += 2
-        if (d5 == 2):
-             sum += 2
-        return sum
-    
-    @staticmethod
-    def threes( d1,  d2,  d3,  d4,  d5):
-        s = 0
-        if (d1 == 3):
-             s += 3
-        if (d2 == 3):
-             s += 3
-        if (d3 == 3):
-             s += 3
-        if (d4 == 3):
-             s += 3
-        if (d5 == 3):
-             s += 3
-        return s
+    def threes(self):
+        return self.count(3)
     
     def fours(self):
-        sum = 0
-        for at in range(5):
-            if (self.dice[at] == 4): 
-                sum += 4
-        return sum
-    
+        return self.count(4)
 
     def fives(self):
-        s = 0
-        i = 0
-        for i in range(len(self.dice)): 
-            if (self.dice[i] == 5):
-                s = s + 5
-        return s
-    
+        return self.count(5)
 
     def sixes(self):
-        sum = 0
-        for at in range(len(self.dice)): 
-            if (self.dice[at] == 6):
-                sum = sum + 6
-        return sum
+        return self.count(6)
     
     @staticmethod
     def score_pair( d1,  d2,  d3,  d4,  d5):

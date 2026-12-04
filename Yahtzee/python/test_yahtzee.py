@@ -44,19 +44,40 @@ def test_ones():
   
 
 def test_2s():
-        assert 4 == Yahtzee.twos(1,2,3,2,6)
-        assert 10 == Yahtzee.twos(2,2,2,2,2)
-  
+        throw1 = Yahtzee(1,2,3,2,6)
+        throw1expected = 4
+
+        throw2 = Yahtzee(2,2,2,2,2)
+        throw2expected = 10
+
+        assert throw1.twos() == throw1expected
+        assert throw2.twos() == throw2expected
+
 
 def test_threes():
-        assert 6 == Yahtzee.threes(1,2,3,2,3)
-        assert 12 == Yahtzee.threes(2,3,3,3,3)
+        throw1 = Yahtzee(1,2,3,2,3)
+        throw1expected = 6
+
+        throw2 = Yahtzee(2,3,3,3,3)
+        throw2expected = 12
+
+        assert throw1.threes() == throw1expected
+        assert throw2.threes() == throw2expected
   
 
-def test_fours_test():
-        assert 12 == Yahtzee(4,4,4,5,5).fours()
-        assert 8 == Yahtzee(4,4,5,5,5).fours()
-        assert 4 == Yahtzee(4,5,5,5,5).fours()
+def test_fours():
+        throw1 = Yahtzee(4,4,4,5,5)
+        throw1expected = 12
+
+        throw2 = Yahtzee(4,4,5,5,5)
+        throw2expected = 8
+
+        throw3 = Yahtzee(4,5,5,5,5)
+        throw3expected = 4
+
+        assert throw1.fours() == throw1expected
+        assert throw2.fours() == throw2expected
+        assert throw3.fours() == throw3expected
   
 
 def test_fives():

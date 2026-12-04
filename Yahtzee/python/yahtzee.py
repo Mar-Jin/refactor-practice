@@ -45,27 +45,20 @@ class Yahtzee:
 
         for die in reversed(self.dice):
             if self.dice.count(die) == 2:
-                return die*2
+                return die * 2
 
         return 0
 
-
-    @staticmethod
-    def two_pair( d1,  d2,  d3,  d4,  d5):
-        counts = [0]*6
-        counts[d1-1] += 1
-        counts[d2-1] += 1
-        counts[d3-1] += 1
-        counts[d4-1] += 1
-        counts[d5-1] += 1
-        n = 0
+    def two_pair(self):
+        count = 0
         score = 0
-        for i in range(6):
-            if (counts[6-i-1] == 2):
-                n = n+1
-                score += (6-i)
+
+        for die in set(self.dice):
+            if self.dice.count(die) == 2:
+                count += 1
+                score += die
                     
-        if (n == 2):
+        if count == 2:
             return score * 2
         else:
             return 0

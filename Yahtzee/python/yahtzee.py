@@ -4,12 +4,8 @@ from re import findall
 class Yahtzee:
 
     def __init__(self, d1, d2, d3, d4, d5):
-        self.dice = [0]*5
-        self.dice[0] = d1
-        self.dice[1] = d2
-        self.dice[2] = d3
-        self.dice[3] = d4
-        self.dice[4] = d5
+        self.dice = [d1, d2, d3, d4, d5]
+        self.dice.sort()
 
     def chance(self):
         return sum(self.dice)
@@ -76,36 +72,15 @@ class Yahtzee:
         return 0
     
 
-    @staticmethod
-    def smallStraight( d1,  d2,  d3,  d4,  d5):
-        tallies = [0]*6
-        tallies[d1-1] += 1
-        tallies[d2-1] += 1
-        tallies[d3-1] += 1
-        tallies[d4-1] += 1
-        tallies[d5-1] += 1
-        if (tallies[0] == 1 and
-            tallies[1] == 1 and
-            tallies[2] == 1 and
-            tallies[3] == 1 and
-            tallies[4] == 1):
+    def smallStraight(self):
+        self.dice.sort()
+        if self.dice == [1, 2, 3, 4, 5]:
             return 15
         return 0
     
 
-    @staticmethod
-    def largeStraight( d1,  d2,  d3,  d4,  d5):
-        tallies = [0]*6
-        tallies[d1-1] += 1
-        tallies[d2-1] += 1
-        tallies[d3-1] += 1
-        tallies[d4-1] += 1
-        tallies[d5-1] += 1
-        if (tallies[1] == 1 and
-            tallies[2] == 1 and
-            tallies[3] == 1 and
-            tallies[4] == 1
-            and tallies[5] == 1):
+    def largeStraight(self):
+        if self.dice == [2, 3, 4, 5, 6]:
             return 20
         return 0
     

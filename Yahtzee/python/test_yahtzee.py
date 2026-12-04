@@ -156,15 +156,33 @@ def test_four_of_a_knd():
   
 
 def test_small_straight():
-        assert 15 == Yahtzee.smallStraight(1,2,3,4,5)
-        assert 15 == Yahtzee.smallStraight(2,3,4,5,1)
-        assert 0 == Yahtzee.smallStraight(1,2,2,4,5)
+        throw1 = Yahtzee(1,2,3,4,5)
+        throw1expected = 15
+
+        throw2 = Yahtzee(2,3,4,5,1)
+        throw2expected = 15
+
+        throw3 = Yahtzee(1,2,2,4,5)
+        throw3expected = 0
+
+        assert throw1.smallStraight() == throw1expected
+        assert throw2.smallStraight() == throw2expected
+        assert throw3.smallStraight() == throw3expected
   
 
 def test_large_straight():
-        assert 20 == Yahtzee.largeStraight(6,2,3,4,5)
-        assert 20 == Yahtzee.largeStraight(2,3,4,5,6)
-        assert 0 == Yahtzee.largeStraight(1,2,2,4,5)
+        throw1 = Yahtzee(6,2,3,4,5)
+        throw1expected = 20
+
+        throw2 = Yahtzee(2,3,4,5,6)
+        throw2expected = 20
+
+        throw3 = Yahtzee(1, 2, 2, 4, 5)
+        throw3expected = 0
+
+        assert throw1.largeStraight() == throw1expected
+        assert throw2.largeStraight() == throw2expected
+        assert throw3.largeStraight() == throw3expected
   
 
 def test_full_house():

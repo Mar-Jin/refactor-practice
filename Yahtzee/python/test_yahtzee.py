@@ -175,6 +175,8 @@ def test_four_of_a_kind():
         assert throw3.of_a_kind(amount) == throw3expected
 
 def test_small_straight():
+        is_large = False
+
         throw1 = Yahtzee(1,2,3,4,5)
         throw1expected = 15
 
@@ -184,11 +186,13 @@ def test_small_straight():
         throw3 = Yahtzee(1,2,2,4,5)
         throw3expected = 0
 
-        assert throw1.small_straight() == throw1expected
-        assert throw2.small_straight() == throw2expected
-        assert throw3.small_straight() == throw3expected
+        assert throw1.straight(is_large) == throw1expected
+        assert throw2.straight(is_large) == throw2expected
+        assert throw3.straight(is_large) == throw3expected
 
 def test_large_straight():
+        is_large = True
+
         throw1 = Yahtzee(6,2,3,4,5)
         throw1expected = 20
 
@@ -198,9 +202,9 @@ def test_large_straight():
         throw3 = Yahtzee(1, 2, 2, 4, 5)
         throw3expected = 0
 
-        assert throw1.large_straight() == throw1expected
-        assert throw2.large_straight() == throw2expected
-        assert throw3.large_straight() == throw3expected
+        assert throw1.straight(is_large) == throw1expected
+        assert throw2.straight(is_large) == throw2expected
+        assert throw3.straight(is_large) == throw3expected
 
 def test_full_house():
         throw1 = Yahtzee(6,2,2,2,6)

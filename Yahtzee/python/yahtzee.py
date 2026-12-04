@@ -31,27 +31,13 @@ class Yahtzee:
         else:
             return score * 2
 
-
-    def one_pair(self):
-        for die in reversed(self.dice):
-            if self.dice.count(die) == 2:
-                return die * 2
-
+    def straight(self, is_large):
+        if self.dice == [2, 3, 4, 5, 6] and is_large:
+            return 20
+        if self.dice == [1, 2, 3, 4, 5] and not is_large:
+            return 15
         return 0
 
-    def two_pair(self):
-        count = 0
-        score = 0
-
-        for die in set(self.dice):
-            if self.dice.count(die) == 2:
-                count += 1
-                score += die
-
-        if count == 2:
-            return score * 2
-        else:
-            return 0
 
     def chance(self):
         return sum(self.dice)
@@ -59,17 +45,6 @@ class Yahtzee:
     def yahtzee(self):
         if len(set(self.dice)) == 1:
             return 50
-        return 0
-
-    def small_straight(self):
-        if self.dice == [1, 2, 3, 4, 5]:
-            return 15
-        return 0
-    
-
-    def large_straight(self):
-        if self.dice == [2, 3, 4, 5, 6]:
-            return 20
         return 0
     
 

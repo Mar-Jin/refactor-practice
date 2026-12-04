@@ -100,9 +100,18 @@ def test_sixes_test():
   
 
 def test_one_pair():
-        assert 6 == Yahtzee.score_pair(3,4,3,5,6)
-        assert 10 == Yahtzee.score_pair(5,3,3,3,5)
-        assert 12 == Yahtzee.score_pair(5,3,6,6,5)
+        throw1 = Yahtzee(3,4,3,5,6)
+        throw1expected = 6
+
+        throw2 = Yahtzee(5,3,3,3,5)
+        throw2expected = 10
+
+        throw3 = Yahtzee(5,3,6,6,5)
+        throw3expected = 12
+
+        assert throw1.one_pair() == throw1expected
+        assert throw2.one_pair() == throw2expected
+        assert throw3.one_pair() == throw3expected
   
 
 def test_two_Pair():

@@ -5,9 +5,15 @@ from yahtzee import Yahtzee
 
 def test_chance_scores_sum_of_all_dice():
         expected = 15
-        actual = Yahtzee.chance(2,3,4,5,1)
-        assert expected == actual
-        assert 16 == Yahtzee.chance(3,3,4,5,1)
+
+        throw1 = Yahtzee(2,3,4,5,1)
+        throw2 = Yahtzee(3,3,4,5,1)
+
+        throw1result = throw1.chance()
+        assert expected == throw1result
+
+        throw2result = throw2.chance()
+        assert 16 == throw2result
   
 
 def test_yahtzee_scores_50():

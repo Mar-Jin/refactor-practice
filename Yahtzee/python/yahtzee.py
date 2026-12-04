@@ -1,6 +1,3 @@
-from re import findall
-
-
 class Yahtzee:
 
     def __init__(self, d1, d2, d3, d4, d5):

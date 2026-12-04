@@ -12,13 +12,7 @@ class Yahtzee:
         self.dice[4] = d5
 
     def chance(self):
-        total = 0
-        total += self.dice[0]
-        total += self.dice[1]
-        total += self.dice[2]
-        total += self.dice[3]
-        total += self.dice[4]
-        return total
+        return sum(self.dice)
 
     @staticmethod
     def yahtzee(dice):

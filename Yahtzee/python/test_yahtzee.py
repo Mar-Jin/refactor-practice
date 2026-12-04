@@ -117,6 +117,7 @@ def test_points_by_pips_sixes():
         assert throw3.get_points_by_pips(pips) == throw3expected
 
 def test_one_pair():
+        amount = 1
         throw1 = Yahtzee(3,4,3,5,6)
         throw1expected = 6
 
@@ -126,19 +127,20 @@ def test_one_pair():
         throw3 = Yahtzee(5,3,6,6,5)
         throw3expected = 12
 
-        assert throw1.one_pair() == throw1expected
-        assert throw2.one_pair() == throw2expected
-        assert throw3.one_pair() == throw3expected
+        assert throw1.pair(amount) == throw1expected
+        assert throw2.pair(amount) == throw2expected
+        assert throw3.pair(amount) == throw3expected
 
 def test_two_pair():
+        amount = 2
         throw1 = Yahtzee(3,3,5,4,5)
         throw1expected = 16
 
         throw2 = Yahtzee(3,3,5,5,5)
         throw2expected = 0
 
-        assert throw1.two_pair() == throw1expected
-        assert throw2.two_pair() == throw2expected
+        assert throw1.pair(amount) == throw1expected
+        assert throw2.pair(amount) == throw2expected
 
 def test_three_of_a_kind():
         amount = 3

@@ -1,6 +1,6 @@
 class Yahtzee:
 
-    def __init__(self, d1, d2, d3, d4, d5):
+    def __init__(self, d1: int, d2: int, d3: int, d4: int, d5: int):
         self.dice = [d1, d2, d3, d4, d5]
         self.dice.sort()
 
@@ -13,14 +13,24 @@ class Yahtzee:
                 return die * amount
         return 0
 
+    def pair(self, amount):
+        count = 0
+        score = 0
 
-    def chance(self):
-        return sum(self.dice)
+        while count < amount:
+            for die in sorted(set(self.dice), reverse=True):
+                if self.dice.count(die) == 2:
+                    count += 1
+                    score += die
+                if count == amount:
+                    break
+            break
 
-    def yahtzee(self):
-        if len(set(self.dice)) == 1:
-            return 50
-        return 0
+        if count != amount:
+            return 0
+        else:
+            return score * 2
+
 
     def one_pair(self):
         for die in reversed(self.dice):
@@ -37,12 +47,19 @@ class Yahtzee:
             if self.dice.count(die) == 2:
                 count += 1
                 score += die
-                    
+
         if count == 2:
             return score * 2
         else:
             return 0
-    
+
+    def chance(self):
+        return sum(self.dice)
+
+    def yahtzee(self):
+        if len(set(self.dice)) == 1:
+            return 50
+        return 0
 
     def small_straight(self):
         if self.dice == [1, 2, 3, 4, 5]:

@@ -7,6 +7,12 @@ class Yahtzee:
     def get_points_by_pips(self, pips):
         return self.dice.count(pips) * pips
 
+    def of_a_kind(self, amount):
+        for die in set(self.dice):
+            if self.dice.count(die) == amount:
+                return die * amount
+        return 0
+
 
     def chance(self):
         return sum(self.dice)
@@ -36,18 +42,6 @@ class Yahtzee:
             return score * 2
         else:
             return 0
-
-    def three_of_a_kind(self):
-        for die in set(self.dice):
-            if self.dice.count(die) == 3:
-                return die * 3
-        return 0
-
-    def four_of_a_kind(self):
-        for die in set(self.dice):
-            if self.dice.count(die) == 4:
-                return die * 4
-        return 0
     
 
     def small_straight(self):

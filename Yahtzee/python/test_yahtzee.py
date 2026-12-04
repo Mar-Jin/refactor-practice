@@ -47,7 +47,6 @@ def test_points_by_pips_ones():
         assert throw2.get_points_by_pips(pips) == throw2expected
         assert throw3.get_points_by_pips(pips) == throw3expected
         assert throw4.get_points_by_pips(pips) == throw4expected
-  
 
 def test_points_by_pips_twos():
         pips = 2
@@ -61,7 +60,6 @@ def test_points_by_pips_twos():
         assert throw1.get_points_by_pips(pips) == throw1expected
         assert throw2.get_points_by_pips(pips) == throw2expected
 
-
 def test_points_by_pips_threes():
         pips = 3
         throw1 = Yahtzee(1,2,3,2,3)
@@ -72,7 +70,6 @@ def test_points_by_pips_threes():
 
         assert throw1.get_points_by_pips(pips) == throw1expected
         assert throw2.get_points_by_pips(pips) == throw2expected
-  
 
 def test_points_by_pips_fours():
         pips = 4
@@ -88,7 +85,6 @@ def test_points_by_pips_fours():
         assert throw1.get_points_by_pips(pips) == throw1expected
         assert throw2.get_points_by_pips(pips) == throw2expected
         assert throw3.get_points_by_pips(pips) == throw3expected
-  
 
 def test_points_by_pips_fives():
         pips = 5
@@ -104,7 +100,6 @@ def test_points_by_pips_fives():
         assert throw1.get_points_by_pips(pips) == throw1expected
         assert throw2.get_points_by_pips(pips) == throw2expected
         assert throw3.get_points_by_pips(pips) == throw3expected
-  
 
 def test_points_by_pips_sixes():
         pips = 6
@@ -120,7 +115,6 @@ def test_points_by_pips_sixes():
         assert throw1.get_points_by_pips(pips) == throw1expected
         assert throw2.get_points_by_pips(pips) == throw2expected
         assert throw3.get_points_by_pips(pips) == throw3expected
-  
 
 def test_one_pair():
         throw1 = Yahtzee(3,4,3,5,6)
@@ -135,7 +129,6 @@ def test_one_pair():
         assert throw1.one_pair() == throw1expected
         assert throw2.one_pair() == throw2expected
         assert throw3.one_pair() == throw3expected
-  
 
 def test_two_pair():
         throw1 = Yahtzee(3,3,5,4,5)
@@ -146,9 +139,10 @@ def test_two_pair():
 
         assert throw1.two_pair() == throw1expected
         assert throw2.two_pair() == throw2expected
-  
 
 def test_three_of_a_kind():
+        amount = 3
+
         throw1 = Yahtzee(3,3,3,4,5)
         throw1expected = 9
 
@@ -158,12 +152,13 @@ def test_three_of_a_kind():
         throw3 = Yahtzee(3,3,3,3,5)
         throw3expected = 0
 
-        assert throw1.three_of_a_kind() == throw1expected
-        assert throw2.three_of_a_kind() == throw2expected
-        assert throw3.three_of_a_kind() == throw3expected
-  
+        assert throw1.of_a_kind(amount) == throw1expected
+        assert throw2.of_a_kind(amount) == throw2expected
+        assert throw3.of_a_kind(amount) == throw3expected
 
-def test_four_of_a_knd():
+def test_four_of_a_kind():
+        amount = 4
+
         throw1 = Yahtzee(3,3,3,3,5)
         throw1expected = 12
 
@@ -173,10 +168,9 @@ def test_four_of_a_knd():
         throw3 = Yahtzee(3,3,3,3,3)
         throw3expected = 0
 
-        assert throw1.four_of_a_kind() == throw1expected
-        assert throw2.four_of_a_kind() == throw2expected
-        assert throw3.four_of_a_kind() == throw3expected
-  
+        assert throw1.of_a_kind(amount) == throw1expected
+        assert throw2.of_a_kind(amount) == throw2expected
+        assert throw3.of_a_kind(amount) == throw3expected
 
 def test_small_straight():
         throw1 = Yahtzee(1,2,3,4,5)
@@ -191,7 +185,6 @@ def test_small_straight():
         assert throw1.small_straight() == throw1expected
         assert throw2.small_straight() == throw2expected
         assert throw3.small_straight() == throw3expected
-  
 
 def test_large_straight():
         throw1 = Yahtzee(6,2,3,4,5)
@@ -206,7 +199,6 @@ def test_large_straight():
         assert throw1.large_straight() == throw1expected
         assert throw2.large_straight() == throw2expected
         assert throw3.large_straight() == throw3expected
-  
 
 def test_full_house():
         throw1 = Yahtzee(6,2,2,2,6)
@@ -217,4 +209,3 @@ def test_full_house():
 
         assert throw1.full_house() == throw1expected
         assert throw2.full_house() == throw2expected
-   

@@ -69,24 +69,22 @@ class Yahtzee:
         return 0
     
 
-    def smallStraight(self):
+    def small_straight(self):
         self.dice.sort()
         if self.dice == [1, 2, 3, 4, 5]:
             return 15
         return 0
     
 
-    def largeStraight(self):
+    def large_straight(self):
         if self.dice == [2, 3, 4, 5, 6]:
             return 20
         return 0
     
 
     @staticmethod
-    def fullHouse( d1,  d2,  d3,  d4,  d5):
-        tallies = []
+    def full_house( d1,  d2,  d3,  d4,  d5):
         _2 = False
-        i = 0
         _2_at = 0
         _3 = False
         _3_at = 0
@@ -99,18 +97,18 @@ class Yahtzee:
         tallies[d5-1] += 1
 
         for i in range(6):
-            if (tallies[i] == 2): 
+            if tallies[i] == 2:
                 _2 = True
                 _2_at = i+1
             
 
         for i in range(6):
-            if (tallies[i] == 3): 
+            if tallies[i] == 3:
                 _3 = True
                 _3_at = i+1
             
 
-        if (_2 and _3):
+        if _2 and _3:
             return _2_at * 2 + _3_at * 3
         else:
             return 0

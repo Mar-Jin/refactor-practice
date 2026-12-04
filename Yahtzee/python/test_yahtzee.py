@@ -28,7 +28,7 @@ def test_yahtzee():
         assert throw3.yahtzee() == throw3expected
   
 
-def test_points_by_pips():
+def test_points_by_pips_ones():
         pips = 1
 
         throw1 = Yahtzee(1,2,3,4,5)
@@ -49,7 +49,7 @@ def test_points_by_pips():
         assert throw4.get_points_by_pips(pips) == throw4expected
   
 
-def test_twos():
+def test_points_by_pips_twos():
         pips = 2
 
         throw1 = Yahtzee(1,2,3,2,6)
@@ -62,7 +62,7 @@ def test_twos():
         assert throw2.get_points_by_pips(pips) == throw2expected
 
 
-def test_threes():
+def test_points_by_pips_threes():
         pips = 3
         throw1 = Yahtzee(1,2,3,2,3)
         throw1expected = 6
@@ -74,7 +74,7 @@ def test_threes():
         assert throw2.get_points_by_pips(pips) == throw2expected
   
 
-def test_fours():
+def test_points_by_pips_fours():
         pips = 4
         throw1 = Yahtzee(4,4,4,5,5)
         throw1expected = 12
@@ -90,7 +90,7 @@ def test_fours():
         assert throw3.get_points_by_pips(pips) == throw3expected
   
 
-def test_fives():
+def test_points_by_pips_fives():
         pips = 5
         throw1 = Yahtzee(4,4,4,5,5)
         throw1expected = 10
@@ -106,7 +106,7 @@ def test_fives():
         assert throw3.get_points_by_pips(pips) == throw3expected
   
 
-def test_sixes_test():
+def test_points_by_pips_sixes():
         pips = 6
         throw1 = Yahtzee(4,4,4,5,5)
         throw1expected = 0
